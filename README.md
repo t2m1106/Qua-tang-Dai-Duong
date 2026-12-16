@@ -3,7 +3,7 @@
 Kho mã nguồn trang giới thiệu và nhận tư vấn đặt quà Tết nến thơm handmade của **Quà tặng Đại Dương** , Zalo và điện thoại `0988745418`, giao toàn quốc từ Sài Gòn.
 
 - **Repository GitHub:** https://github.com/t2m1106/Qua-tang-Dai-Duong
-- **Đường link trang web sau khi bật GitHub Pages:** https://t2m1106.github.io/Qua-tang-Dai-Duong/
+- **Địa chỉ trang web:** https://gift.atlantech.cv
 
 ## Cấu trúc thư mục
 
