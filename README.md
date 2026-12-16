@@ -1,6 +1,6 @@
-# Quà tặng Đại Dương — Landing Page Quà Tết Nến Thơm Handmade
+# AtlanGift, trang quà Tết nến thơm handmade
 
-Kho mã nguồn trang giới thiệu và nhận tư vấn đặt quà Tết nến thơm handmade của **Quà tặng Đại Dương** , Zalo và điện thoại `0988745418`, giao toàn quốc từ Sài Gòn.
+Kho mã nguồn trang giới thiệu và nhận tư vấn đặt quà Tết nến thơm handmade của **AtlanGift**, Zalo và điện thoại `0988745418`, giao toàn quốc từ Sài Gòn.
 
 - **Repository GitHub:** https://github.com/t2m1106/Qua-tang-Dai-Duong
 - **Địa chỉ trang web:** https://gift.atlantech.cv
