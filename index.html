@@ -10,16 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F3EB;
-      --surface: #EFE9DD;
-      --surface-photo: #E4DDD0;
+      --bg: #FFFFFF;
+      --surface: #FDF4F4;
+      --surface-photo: #F8E8E8;
       --ink: #000000;
       --ink-footer: #1A1A1A;
-      --accent: #124559;
-      --accent-hover: #0B2E3C;
+      --accent: #0D2846;
+      --accent-hover: #071A2E;
       --accent-ink: #FFFFFF;
-      --border: #CFC6B4;
-      --border-strong: #124559;
+      --border: #EEDDDD;
+      --border-strong: #0D2846;
+      --red: #C81B21;
+      --red-soft: #F6D9DA;
 
       --font-display: 'Lora', Georgia, serif;
       --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -124,13 +126,9 @@
       min-height: 4rem;
     }
 
-    .brand-name {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: var(--ink);
-    }
+    .brand-name { display: inline-flex; }
+
+    .brand-name img { display: block; height: 40px; width: auto; }
 
     .header-phone {
       font-size: 0.9375rem;
@@ -181,7 +179,8 @@
     /* Màn hình đầu */
     .hero {
       padding-block: 2rem 2.75rem;
-      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      border-bottom: 3px solid var(--red-soft);
     }
 
     @media (min-width: 960px) {
@@ -305,7 +304,7 @@
     }
 
     .tier-list {
-      border-top: 1px solid var(--border-strong);
+      border-top: 2px solid var(--red);
     }
 
     .tier-row {
@@ -358,7 +357,7 @@
       margin-top: 1.5rem;
       padding: 1.25rem;
       background-color: var(--surface);
-      border-left: 3px solid var(--accent);
+      border-left: 3px solid var(--red);
     }
 
     /* Quà doanh nghiệp in logo */
@@ -431,7 +430,7 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       font-size: 1rem;
-      color: var(--ink);
+      color: var(--red);
     }
 
     .process-cta {
@@ -547,10 +546,39 @@
 
     /* Chân trang */
     .site-footer {
-      padding-block: 2.25rem;
+      padding-block: 2.75rem;
+      border-top: 3px solid var(--red-soft);
       background-color: var(--bg);
       color: var(--ink-footer);
     }
+
+    .contact-lines {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 0.9rem 2rem;
+      max-width: 46rem;
+      font-weight: 500;
+    }
+
+    .contact-lines li { display: flex; align-items: center; gap: 0.75rem; }
+
+    .contact-lines a { color: var(--ink); text-underline-offset: 4px; white-space: nowrap; }
+
+    .ic {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .ic svg { width: 1.15rem; height: 1.15rem; fill: var(--accent-ink); }
 
     .footer-inner {
       display: flex;
@@ -646,7 +674,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-name">Quà tặng Đại Dương</a>
+      <a href="#top" class="brand-name"><img src="images/atlangift-logo.png" alt="AtlanGift, Quà tặng Đại Dương" width="720" height="222"></a>
       <a href="tel:0988745418" class="header-phone">Gọi 0988745418</a>
     </div>
   </header>
@@ -921,11 +949,17 @@
 
   <!-- 7. CHÂN TRANG -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Quà tặng Đại Dương</p>
-      <p>Zalo <a href="https://zalo.me/0988745418" target="_blank" rel="noopener noreferrer">0988745418</a>, gọi <a href="tel:0988745418">0988745418</a></p>
-      <p>Giao toàn quốc từ Sài Gòn</p>
-      <p>Một thương hiệu của <a href="https://atlantech.cv">Công ty TNHH Đại Dương Kiến Tạo</a></p>
+    <div class="container">
+      <ul class="contact-lines">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><a href="tel:0988745418">Điện thoại 0988745418</a></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.6 1.3 4.9 3.4 6.5L4.6 21l3.4-1.7c1.2.4 2.6.6 4 .6 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></span><a href="https://zalo.me/0988745418" target="_blank" rel="noopener noreferrer">Zalo 0988745418</a></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm4.6 13.1c-.2.6-1.2 1.1-1.7 1.2-.4 0-.9.1-3-.8-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></span><a href="https://wa.me/84988745418" target="_blank" rel="noopener noreferrer">WhatsApp +84 988 745 418</a></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3zM5.3 7 12 11l6.7-4z"/></svg></span><a href="mailto:atlantechvn@gmail.com">atlantechvn@gmail.com</a></li>
+      </ul>
+      <div class="footer-inner">
+        <p>Quà tặng Đại Dương, giao toàn quốc từ Sài Gòn</p>
+        <p>Một thương hiệu của <a href="https://atlantech.cv">Công ty TNHH Đại Dương Kiến Tạo</a></p>
+      </div>
     </div>
   </footer>
 
