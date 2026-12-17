@@ -333,43 +333,81 @@
     .builder-head { margin-bottom: 2rem; max-width: 46rem; }
     .builder-head h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); margin-bottom: 0.75rem; }
     .builder { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
-    @media (min-width: 960px) { .builder { grid-template-columns: 1.35fr 1fr; gap: 3rem; } }
-    .b-step { border: 0; margin: 0 0 1.75rem; padding: 0; min-width: 0; }
-    .b-step legend { font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; padding: 0; }
-    .b-hint { font-size: 0.9rem; color: var(--ink); margin: 0 0 0.75rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    @media (min-width: 960px) { .builder { grid-template-columns: 1.3fr 1fr; gap: 3rem; } }
+    .b-step { border: 0; margin: 0 0 2rem; padding: 0; min-width: 0; }
+    .b-step legend { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.85rem; padding: 0; }
+    .b-num { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--red); color: #FFFFFF; font-size: 0.85rem; font-weight: 600; }
+    .b-hint { font-weight: 400; font-size: 0.88rem; color: var(--ink); }
+    .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    @media (min-width: 560px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    .tiles.tiles-sm { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 560px) { .tiles.tiles-sm.five { grid-template-columns: repeat(5, 1fr); } }
     .chip {
-      font: inherit; font-size: 0.95rem; color: var(--ink);
-      background: #FFFFFF; border: 1px solid #D9C5C5; border-radius: 999px;
-      padding: 0.6rem 1rem; cursor: pointer; line-height: 1.2;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      position: relative; font: inherit; color: var(--ink); background: #FFFFFF;
+      border: 1.5px solid #EAD6D6; border-radius: 12px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.5rem;
+      padding: 0.9rem 0.5rem 0.8rem; text-align: center; line-height: 1.25; font-size: 0.88rem;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease, background-color .15s ease;
       touch-action: manipulation;
     }
     .chip[draggable="true"] { cursor: grab; }
-    .chip:hover { border-color: var(--accent); }
-    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .chip:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(13,40,70,.08); }
     .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .stepper { display: inline-flex; align-items: center; border: 1px solid #D9C5C5; border-radius: var(--radius); background: #FFFFFF; }
-    .stepper button { font: inherit; font-size: 1.2rem; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
-    .stepper input { width: 5rem; height: 2.75rem; border: 0; border-inline: 1px solid #D9C5C5; text-align: center; font: inherit; font-size: 1rem; color: var(--ink); background: #FFFFFF; -moz-appearance: textfield; }
+    .t-ico { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--surface); transition: background-color .15s ease; }
+    .tiles-sm .t-ico { width: 2.8rem; height: 2.8rem; }
+    .t-ico svg { width: 68%; height: 68%; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .t-ico svg .r { stroke: var(--red); }
+    .t-check { position: absolute; top: 0.45rem; right: 0.45rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 1.5px solid #EAD6D6; background: #FFFFFF; }
+    .chip[aria-pressed="true"] { border-color: var(--accent); background: #F4F7FB; box-shadow: 0 0 0 1px var(--accent) inset; }
+    .chip[aria-pressed="true"] .t-ico { background: #FFFFFF; }
+    .chip[aria-pressed="true"] .t-check { background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat; border-color: var(--red); }
+    .qty-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .stepper { display: inline-flex; align-items: center; border: 1.5px solid #EAD6D6; border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+    .stepper button { font: inherit; font-size: 1.25rem; width: 2.9rem; height: 2.9rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .stepper button:hover { background: var(--surface); }
+    .stepper input { width: 4.5rem; height: 2.9rem; border: 0; border-inline: 1.5px solid #EAD6D6; text-align: center; font: inherit; font-size: 1.05rem; font-weight: 600; color: var(--ink); background: #FFFFFF; -moz-appearance: textfield; }
     .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .b-date { font: inherit; font-size: 1rem; color: var(--ink); height: 2.75rem; padding: 0 0.75rem; border: 1px solid #D9C5C5; border-radius: var(--radius); background: #FFFFFF; }
-    .giftbox { background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: var(--radius); padding: 1.5rem; }
+    .preset { font: inherit; font-size: 0.88rem; color: var(--ink); background: #FFFFFF; border: 1.5px solid #EAD6D6; border-radius: 999px; padding: 0.5rem 0.85rem; cursor: pointer; }
+    .preset:hover, .preset.on { border-color: var(--accent); background: #F4F7FB; }
+    .b-date { font: inherit; font-size: 1rem; color: var(--ink); height: 2.9rem; padding: 0 0.85rem; border: 1.5px solid #EAD6D6; border-radius: 12px; background: #FFFFFF; }
+    .giftbox { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(200,27,33,.06); }
     @media (min-width: 960px) { .giftbox { position: sticky; top: 5.5rem; } }
-    .giftbox h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 1rem; color: var(--ink); }
-    .dropzone { min-height: 9rem; border: 2px dashed #D9C5C5; border-radius: var(--radius); padding: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: flex-start; transition: border-color 0.15s ease, background-color 0.15s ease; }
-    .dropzone.is-over { border-color: var(--accent); background: var(--surface); }
-    .dropzone-empty { margin: auto; text-align: center; font-size: 0.9rem; color: var(--ink); max-width: 16rem; }
-    .box-item { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 6px; padding: 0.45rem 0.6rem; cursor: pointer; }
-    .box-item span[aria-hidden] { font-size: 1.05rem; line-height: 1; }
-    .box-meta { list-style: none; margin: 1rem 0 0; padding: 0; font-size: 0.92rem; }
-    .box-meta li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: var(--ink); }
-    .box-meta li b { font-weight: 600; text-align: right; }
-    .tier-guess { margin: 1.25rem 0 0; padding: 0.9rem 1rem; background: var(--surface); border-radius: var(--radius); color: var(--ink); }
+    .giftbox h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 0.25rem; color: var(--ink); }
+    .giftbox-sub { font-size: 0.88rem; margin: 0 0 1.25rem; color: var(--ink); }
+    .kbox { position: relative; margin: 1.9rem 0.25rem 0; }
+    .kbox-lid { position: absolute; left: 6%; right: 6%; top: -1.55rem; height: 1.75rem; background: #D9B37E; clip-path: polygon(4% 100%, 0 0, 100% 0, 96% 100%); border-radius: 4px 4px 0 0; transform-origin: bottom; transition: transform .35s ease; }
+    .kbox.is-over .kbox-lid { transform: perspective(300px) rotateX(35deg); }
+    .kbox-body { position: relative; background: #C99A5E; border-radius: 10px; padding: 0.7rem; box-shadow: inset 0 -6px 0 rgba(0,0,0,.08); }
+    .kbox-body::after { content: ""; position: absolute; left: 50%; top: -0.2rem; bottom: -0.2rem; width: 1.1rem; transform: translateX(-50%); background: var(--red); opacity: .9; border-radius: 2px; pointer-events: none; }
+    .kbox-in {
+      position: relative; z-index: 1; min-height: 11rem; border-radius: 7px; padding: 0.9rem 0.6rem;
+      background: radial-gradient(circle at 20% 30%, #FFF8EC 0 2px, transparent 3px) 0 0/14px 14px, repeating-linear-gradient(118deg, #F6EAD3 0 5px, #EEDCBC 5px 8px, #F8EED9 8px 12px);
+      display: flex; flex-wrap: wrap; gap: 0.6rem 0.5rem; align-content: flex-start; justify-content: center;
+      transition: box-shadow .15s ease;
+    }
+    .kbox.is-over .kbox-in { box-shadow: inset 0 0 0 3px var(--accent); }
+    .kbox-empty { margin: auto; text-align: center; font-size: 0.9rem; color: var(--ink); background: rgba(255,255,255,.85); border-radius: 10px; padding: 0.7rem 1rem; max-width: 15rem; }
+    .box-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 5.2rem; font: inherit; font-size: 0.75rem; line-height: 1.2; color: var(--ink); background: transparent; border: 0; padding: 0; cursor: pointer; animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+    .box-item .bi-ico { position: relative; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+    .box-item .bi-ico svg { width: 66%; height: 66%; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .box-item .bi-ico svg .r { stroke: var(--red); }
+    .box-item .bi-x { position: absolute; top: -0.2rem; right: -0.2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-size: 0.8rem; line-height: 1.2rem; text-align: center; }
+    .box-item .bi-name { background: rgba(255,255,255,.9); border-radius: 6px; padding: 0.1rem 0.3rem; }
+    @keyframes pop { from { transform: scale(.3) translateY(-20px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .box-item { animation: none; } .chip:hover { transform: none; } }
+    .box-meta { list-style: none; margin: 1.4rem 0 0; padding: 0; font-size: 0.92rem; }
+    .box-meta li { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); color: var(--ink); }
+    .box-meta li svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .box-meta li b { margin-left: auto; font-weight: 600; text-align: right; }
+    .tier-guess { position: relative; margin: 1.25rem 0 0; padding: 0.9rem 1rem 0.9rem 3.6rem; background: var(--surface); border: 1px solid var(--red-soft); border-radius: 12px; color: var(--ink); }
+    .tier-guess .tg-ico { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+    .tier-guess .tg-ico svg { width: 60%; height: 60%; fill: none; stroke: #FFFFFF; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tier-guess span { font-size: 0.85rem; }
     .tier-guess strong { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
-    .tier-guess small { display: block; font-size: 0.85rem; margin-top: 0.3rem; }
+    .tier-guess small { display: block; font-size: 0.85rem; margin-top: 0.2rem; }
     .b-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; }
-    .b-actions .btn-primary { width: 100%; white-space: normal; text-align: center; line-height: 1.3; cursor: pointer; }
+    .b-actions .btn-primary { width: 100%; gap: 0.6rem; white-space: normal; text-align: center; line-height: 1.3; cursor: pointer; }
+    .b-actions .btn-primary svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .b-note { font-size: 0.85rem; color: var(--ink); margin: 0.5rem 0 0; min-height: 1.2em; }
 
     /* Nhịp phân tách các phần */
@@ -1004,88 +1042,97 @@
       <div class="container">
         <div class="builder-head">
           <h2 id="scent-heading">Chưa biết người nhận thích mùi gì? Tự ráp thử hộp quà</h2>
-          <p>Bấm chọn từng món để ráp hộp, trên máy tính có thể kéo món thả thẳng vào hộp. Chọn xong, anh chị gửi cấu hình qua Zalo, bên mình chọn mùi giúp và báo giá chính xác.</p>
+          <p>Bấm chọn từng món để bỏ vào hộp, trên máy tính có thể kéo món thả thẳng vào hộp. Chọn xong, anh chị gửi cấu hình qua Zalo, bên mình chọn mùi giúp và báo giá chính xác.</p>
         </div>
 
         <div class="builder">
           <div>
             <fieldset class="b-step">
-              <legend>1. Số phần quà cần đặt</legend>
-              <div class="stepper">
-                <button type="button" data-step="-1" aria-label="Bớt một phần">−</button>
-                <input type="number" id="b-qty" min="1" max="5000" value="20" inputmode="numeric" aria-label="Số phần quà">
-                <button type="button" data-step="1" aria-label="Thêm một phần">+</button>
+              <legend><span class="b-num">1</span>Số phần quà cần đặt</legend>
+              <div class="qty-row">
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Bớt một phần">−</button>
+                  <input type="number" id="b-qty" min="1" max="5000" value="20" inputmode="numeric" aria-label="Số phần quà">
+                  <button type="button" data-step="1" aria-label="Thêm một phần">+</button>
+                </div>
+                <button type="button" class="preset" data-q="10">10 phần</button>
+                <button type="button" class="preset" data-q="50">50 phần</button>
+                <button type="button" class="preset" data-q="100">100 phần</button>
               </div>
             </fieldset>
 
             <fieldset class="b-step">
-              <legend>2. Món chính trong hộp</legend>
-              <p class="b-hint">Chọn một loại nến, hoặc bỏ qua nếu chỉ cần quà nhỏ.</p>
-              <div class="chips" data-group="main" data-single="true">
-                <button type="button" class="chip" draggable="true" data-id="gao-dua" aria-pressed="false">Nến gáo dừa</button>
-                <button type="button" class="chip" draggable="true" data-id="phoi-150" aria-pressed="false">Nến phối nhiều mùi hũ 150g</button>
-                <button type="button" class="chip" draggable="true" data-id="don-mui" aria-pressed="false">Nến đơn mùi hũ 100g hoặc 120g</button>
+              <legend><span class="b-num">2</span>Món chính <span class="b-hint">chọn một loại nến</span></legend>
+              <div class="tiles" data-group="main" data-single="true">
+                <button type="button" class="chip tile" draggable="true" data-id="gao-dua" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18a9 6.5 0 0 1-18 0z"/><path d="M5 15.2c2 .9 4.4 1.3 7 1.3s5-.4 7-1.3" opacity=".55"/><path d="M12 9.5v3"/><path class="r" d="M12 3.5c1.6 2 1.6 3.6 0 4.8c-1.6-1.2-1.6-2.8 0-4.8z"/></svg></span><span class="t-label">Nến gáo dừa</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="phoi-150" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10h11v9a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19z"/><path d="M6.5 14c1.8.8 3.6-.8 5.5 0s3.7.8 5.5 0M6.5 17.5c1.8.8 3.6-.8 5.5 0s3.7.8 5.5 0" opacity=".6"/><path d="M12 7.5v2.5"/><path class="r" d="M12 2.5c1.5 1.8 1.5 3.3 0 4.4c-1.5-1.1-1.5-2.6 0-4.4z"/></svg></span><span class="t-label">Nến phối nhiều mùi 150g</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="don-mui" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="11" width="9" height="10.5" rx="2"/><rect x="9.5" y="14.5" width="5" height="3.5" rx=".6" opacity=".6"/><path d="M12 8.5V11"/><path class="r" d="M12 3.5c1.5 1.8 1.5 3.3 0 4.4c-1.5-1.1-1.5-2.6 0-4.4z"/></svg></span><span class="t-label">Nến đơn mùi 100g hoặc 120g</span><span class="t-check" aria-hidden="true"></span></button>
               </div>
             </fieldset>
 
             <fieldset class="b-step">
-              <legend>3. Món đi kèm</legend>
-              <p class="b-hint">Chọn bao nhiêu món cũng được.</p>
-              <div class="chips" data-group="extra">
-                <button type="button" class="chip" draggable="true" data-id="tinh-dau" aria-pressed="false">Tinh dầu nguyên chất 10ml</button>
-                <button type="button" class="chip" draggable="true" data-id="treo-xe" aria-pressed="false">Tinh dầu treo xe 8ml</button>
-                <button type="button" class="chip" draggable="true" data-id="sap-thom" aria-pressed="false">Sáp thơm hữu cơ</button>
-                <button type="button" class="chip" draggable="true" data-id="tui-thom" aria-pressed="false">Túi hoa khô thơm</button>
-                <button type="button" class="chip" draggable="true" data-id="bo-hoa" aria-pressed="false">Bó hoa khô nhỏ</button>
-                <button type="button" class="chip" draggable="true" data-id="thiep" aria-pressed="false">Thiệp chúc mừng</button>
+              <legend><span class="b-num">3</span>Món đi kèm <span class="b-hint">chọn bao nhiêu cũng được</span></legend>
+              <div class="tiles" data-group="extra">
+                <button type="button" class="chip tile" draggable="true" data-id="tinh-dau" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="10" width="9" height="11.5" rx="2"/><path d="M10 10V7.5h4V10"/><path d="M10.5 7.5c0-3.5 3-3.5 3 0"/><rect x="9.5" y="13.5" width="5" height="4" rx=".6" opacity=".6"/><path class="r" d="M19.5 4.5c1 1.3 1 2.3 0 3c-1-.7-1-1.7 0-3z"/></svg></span><span class="t-label">Tinh dầu nguyên chất 10ml</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="treo-xe" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6"/><path d="M8.5 2.5h7" opacity=".6"/><rect x="10" y="8" width="4" height="3" rx=".6"/><circle cx="12" cy="16.5" r="5"/><path class="r" d="M9.8 16.5a2.2 2.2 0 0 0 4.4 0"/></svg></span><span class="t-label">Tinh dầu treo xe 8ml</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="sap-thom" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.5"/><path d="M12 2.5v4" opacity=".6"/><circle cx="12" cy="8.2" r="1"/><circle class="r" cx="13.5" cy="15" r="3"/><path class="r" d="M13.5 12v6M10.5 15h6"/></svg></span><span class="t-label">Sáp thơm trang trí</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="tui-thom" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9.5C7 7.5 9 6.5 12 6.5s5 1 4.5 3l1.3 9.6a2 2 0 0 1-2 2.4H8.2a2 2 0 0 1-2-2.4z"/><path d="M8 9h8"/><path d="M10 6.5 8.5 3.5M14 6.5l1.5-3" opacity=".6"/><circle class="r" cx="10.5" cy="14.5" r="1.1"/><circle class="r" cx="13.8" cy="16.5" r="1.1"/><circle class="r" cx="12.6" cy="13" r=".8"/></svg></span><span class="t-label">Túi hoa khô thơm</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="bo-hoa" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13.5 12 21.5l4-8z"/><path d="M12 13.5V8M10 13.5 7.5 9M14 13.5l2.5-4.5" opacity=".7"/><circle class="r" cx="12" cy="6" r="2"/><circle class="r" cx="7" cy="7.5" r="1.8"/><circle class="r" cx="17" cy="7.5" r="1.8"/></svg></span><span class="t-label">Bó hoa khô nhỏ</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" draggable="true" data-id="thiep" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6" opacity=".6"/><path class="r" d="M12 16.5s-2.6-1.6-2.6-3.2a1.3 1.3 0 0 1 2.6-.4a1.3 1.3 0 0 1 2.6.4c0 1.6-2.6 3.2-2.6 3.2z"/></svg></span><span class="t-label">Thiệp chúc mừng</span><span class="t-check" aria-hidden="true"></span></button>
               </div>
             </fieldset>
 
             <fieldset class="b-step">
-              <legend>4. Người nhận thích mùi gì</legend>
-              <p class="b-hint">Không chắc thì chọn "Để bên mình chọn giúp".</p>
-              <div class="chips" data-group="scent">
-                <button type="button" class="chip" data-id="hoa" aria-pressed="false">Hương hoa dịu nhẹ</button>
-                <button type="button" class="chip" data-id="tuoi-mat" aria-pressed="false">Tươi mát, thảo mộc</button>
-                <button type="button" class="chip" data-id="go-am" aria-pressed="false">Gỗ ấm, trầm</button>
-                <button type="button" class="chip" data-id="ngot" aria-pressed="false">Ngọt ngào, quyến rũ</button>
-                <button type="button" class="chip" data-id="chon-giup" aria-pressed="false">Để bên mình chọn giúp</button>
+              <legend><span class="b-num">4</span>Người nhận thích mùi gì</legend>
+              <div class="tiles tiles-sm five" data-group="scent">
+                <button type="button" class="chip tile" data-id="hoa" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="r" cx="12" cy="12" r="2"/><path d="M12 10a2.6 2.6 0 1 1 0-5.2a2.6 2.6 0 1 1 0 5.2zM12 14a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2zM10 12a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0zM14 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0z"/></svg></span><span class="t-label">Hương hoa dịu nhẹ</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="tuoi-mat" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path class="r" d="M5 19 14 10"/></svg></span><span class="t-label">Tươi mát, thảo mộc</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="go-am" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.8" opacity=".7"/><circle class="r" cx="12" cy="12" r="1.6"/><path d="M12 4v3" opacity=".6"/></svg></span><span class="t-label">Gỗ ấm, trầm</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="ngot" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M12 20s-7.5-4.6-7.5-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></span><span class="t-label">Ngọt ngào, quyến rũ</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="chon-giup" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="t-label">Để bên mình chọn giúp</span><span class="t-check" aria-hidden="true"></span></button>
               </div>
             </fieldset>
 
             <fieldset class="b-step">
-              <legend>5. In tên hoặc logo</legend>
-              <div class="chips" data-group="print" data-single="true">
-                <button type="button" class="chip" data-id="khong" aria-pressed="true">Không cần in</button>
-                <button type="button" class="chip" data-id="ten" aria-pressed="false">In tên người nhận</button>
-                <button type="button" class="chip" data-id="logo" aria-pressed="false">In logo công ty</button>
+              <legend><span class="b-num">5</span>In tên hoặc logo</legend>
+              <div class="tiles tiles-sm" data-group="print" data-single="true">
+                <button type="button" class="chip tile" data-id="khong" aria-pressed="true"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4.5l8 4v8l-8 4-8-4z"/><path d="M4 8.5l8 4 8-4M12 12.5v8" opacity=".7"/></svg></span><span class="t-label">Không cần in</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="ten" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 12 4h7.5v7.5L11 20z"/><circle class="r" cx="15.8" cy="7.7" r="1.4"/><path d="M8.5 13l3 3M10.5 11l3 3" opacity=".6"/></svg></span><span class="t-label">In tên người nhận</span><span class="t-check" aria-hidden="true"></span></button>
+                <button type="button" class="chip tile" data-id="logo" aria-pressed="false"><span class="t-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" opacity=".5"/><path class="r" d="M12 8.2l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z"/></svg></span><span class="t-label">In logo công ty</span><span class="t-check" aria-hidden="true"></span></button>
               </div>
             </fieldset>
 
             <fieldset class="b-step">
-              <legend>6. Ngày cần nhận quà</legend>
+              <legend><span class="b-num">6</span>Ngày cần nhận quà</legend>
               <input type="date" id="b-date" class="b-date" aria-label="Ngày cần nhận quà">
             </fieldset>
           </div>
 
           <aside class="giftbox" aria-labelledby="giftbox-heading">
             <h3 id="giftbox-heading">Hộp quà của anh chị</h3>
-            <div class="dropzone" id="b-drop" aria-live="polite">
-              <p class="dropzone-empty" id="b-empty">Hộp đang trống. Bấm chọn món để thêm vào hộp.</p>
+            <p class="giftbox-sub">Bấm vào món trong hộp để bỏ ra.</p>
+            <div class="kbox" id="b-drop">
+              <div class="kbox-lid" aria-hidden="true"></div>
+              <div class="kbox-body">
+                <div class="kbox-in" id="b-in" aria-live="polite">
+                  <p class="kbox-empty" id="b-empty">Hộp đang trống. Chọn món bên cạnh để bỏ vào hộp.</p>
+                </div>
+              </div>
             </div>
             <ul class="box-meta">
-              <li>Số phần <b id="m-qty"></b></li>
-              <li>Mùi hương <b id="m-scent"></b></li>
-              <li>In ấn <b id="m-print"></b></li>
-              <li>Ngày nhận <b id="m-date"></b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM2.5 6h19v3h-19zM12 6v14"/></svg>Số phần <b id="m-qty"></b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10a2.6 2.6 0 1 1 0-5.2a2.6 2.6 0 1 1 0 5.2zM12 14a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2zM10 12a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0zM14 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0z"/></svg>Mùi hương <b id="m-scent"></b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" opacity=".5"/><path d="M12 8.2l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z"/></svg>In ấn <b id="m-print"></b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Ngày nhận <b id="m-date"></b></li>
             </ul>
             <div class="tier-guess" id="b-tier" hidden>
+              <span class="tg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM2.5 7h19v3h-19zM12 7v13M12 7c-2-4-6-3.5-5-1s5 1 5 1zM12 7c2-4 6-3.5 5-1s-5 1-5 1z"/></svg></span>
               <span>Hộp này thuộc mức</span>
               <strong id="t-name"></strong>
               <small id="t-note"></small>
             </div>
             <div class="b-actions">
-              <button type="button" class="btn-primary" id="b-send">Gửi cấu hình qua Zalo</button>
+              <button type="button" class="btn-primary" id="b-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/></svg>Gửi cấu hình qua Zalo</button>
               <a href="tel:0988745418" class="link-secondary" style="justify-content:center">Hoặc gọi 0988745418</a>
             </div>
             <p class="b-note" id="b-note" role="status"></p>
@@ -1181,14 +1228,15 @@
   <script>
     (function () {
       var NAMES = {
-        'gao-dua': 'Nến gáo dừa', 'phoi-150': 'Nến phối nhiều mùi hũ 150g', 'don-mui': 'Nến đơn mùi hũ 100g hoặc 120g',
-        'tinh-dau': 'Tinh dầu nguyên chất 10ml', 'treo-xe': 'Tinh dầu treo xe 8ml', 'sap-thom': 'Sáp thơm hữu cơ',
+        'gao-dua': 'Nến gáo dừa', 'phoi-150': 'Nến phối nhiều mùi 150g', 'don-mui': 'Nến đơn mùi',
+        'tinh-dau': 'Tinh dầu nguyên chất 10ml', 'treo-xe': 'Tinh dầu treo xe 8ml', 'sap-thom': 'Sáp thơm trang trí',
         'tui-thom': 'Túi hoa khô thơm', 'bo-hoa': 'Bó hoa khô nhỏ', 'thiep': 'Thiệp chúc mừng'
       };
       var WEIGHT = { 'gao-dua': 3.5, 'phoi-150': 3.5, 'don-mui': 2, 'tinh-dau': 1.5, 'treo-xe': 1, 'sap-thom': 1, 'tui-thom': 0.5, 'bo-hoa': 0.5, 'thiep': 0 };
       var qty = document.getElementById('b-qty');
       var date = document.getElementById('b-date');
       var drop = document.getElementById('b-drop');
+      var inner = document.getElementById('b-in');
       var empty = document.getElementById('b-empty');
       var note = document.getElementById('b-note');
       if (!qty) return;
@@ -1243,14 +1291,15 @@
         });
       });
       qty.addEventListener('input', render);
+      document.querySelectorAll('.preset').forEach(function (p) { p.addEventListener('click', function () { qty.value = p.dataset.q; render(); }); });
       date.addEventListener('change', render);
 
       function items() { return picked('main').concat(picked('extra')).map(function (c) { return c.dataset.id; }); }
       function scentText() {
-        var s = picked('scent').map(function (c) { return c.textContent; });
+        var s = picked('scent').map(function (c) { return c.querySelector('.t-label').textContent; });
         return s.length ? s.join(', ') : 'Chưa chọn';
       }
-      function printText() { var p = picked('print')[0]; return p ? p.textContent : 'Không cần in'; }
+      function printText() { var p = picked('print')[0]; return p ? p.querySelector('.t-label').textContent : 'Không cần in'; }
       function dateText() {
         if (!date.value) return 'Chưa chọn';
         var p = date.value.split('-'); return p[2] + '/' + p[1] + '/' + p[0];
@@ -1264,22 +1313,24 @@
         return ['Quà biếu, trên 500.000 đồng', 'Hộp nhiều món, bên mình báo giá riêng theo số phần.'];
       }
 
+      var shown = [];
       function render() {
         var list = items();
-        drop.querySelectorAll('.box-item').forEach(function (n) { n.remove(); });
+        inner.querySelectorAll('.box-item').forEach(function (n) { n.remove(); });
         empty.hidden = list.length > 0;
         list.forEach(function (id) {
+          var chip = document.querySelector('.builder .chip[data-id="' + id + '"]');
           var b = document.createElement('button');
-          b.type = 'button'; b.className = 'box-item';
+          b.type = 'button'; b.className = 'box-item'; b.dataset.id = id;
           b.setAttribute('aria-label', 'Bỏ ' + NAMES[id] + ' khỏi hộp');
-          b.innerHTML = '<span></span><span aria-hidden="true">×</span>';
-          b.firstChild.textContent = NAMES[id];
-          b.addEventListener('click', function () {
-            var chip = document.querySelector('.builder .chip[data-id="' + id + '"]');
-            if (chip) setChip(chip, false);
-          });
-          drop.appendChild(b);
+          b.innerHTML = '<span class="bi-ico">' + chip.querySelector('.t-ico').innerHTML + '<span class="bi-x" aria-hidden="true">×</span></span><span class="bi-name"></span>';
+          b.querySelector('.bi-name').textContent = NAMES[id];
+          if (shown.indexOf(id) !== -1) b.style.animation = 'none';
+          b.addEventListener('click', function () { setChip(chip, false); });
+          inner.appendChild(b);
         });
+        shown = list.slice();
+        document.querySelectorAll('.preset').forEach(function (p) { p.classList.toggle('on', p.dataset.q === String(parseInt(qty.value, 10))); });
         var n = Math.max(1, parseInt(qty.value, 10) || 1);
         document.getElementById('m-qty').textContent = n + ' phần';
         document.getElementById('m-scent').textContent = scentText();
