@@ -262,6 +262,27 @@
       aspect-ratio: 16 / 10;
     }
 
+    .photo-strip {
+      margin-top: 2rem;
+      background-color: transparent;
+      border: 0;
+    }
+
+    .photo-strip img {
+      aspect-ratio: 1824 / 800;
+      height: auto;
+    }
+
+    .strip-captions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 0.6rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink);
+    }
+
     .photo-square {
       aspect-ratio: 4 / 3;
     }
@@ -655,7 +676,6 @@
 
     @media (min-width: 960px) {
       .hero-grid:has(.has-img) { grid-template-columns: 1.15fr 0.85fr; }
-      .tiers-layout:has(.has-img) { grid-template-columns: 1.35fr 0.65fr; }
       .products-layout:has(.has-img) { grid-template-columns: 1.25fr 0.75fr; }
     }
 
@@ -700,7 +720,7 @@
           <!-- ẢNH THẬT: hộp quà Tết mở nắp, chụp ngang — đặt file vào images/hop-qua-tet-mo-nap.jpg -->
           <img
             src="images/hop-qua-tet-mo-nap.jpg"
-            alt="Hộp quà Tết nến thơm handmade của AtlanGift mở nắp, chụp ngang"
+            alt="Hộp quà AtlanGift gồm nến gáo dừa, sáp thơm, túi hoa khô và thiệp hoa khô tông hồng đỏ"
             width="1200"
             height="900"
             onload="this.parentElement.classList.add('has-img')"
@@ -726,7 +746,7 @@
                   <p class="tier-price">Từ 150.000 đồng</p>
                 </div>
                 <div class="tier-details">
-                  <p>Gồm túi thơm hoặc sáp thơm kèm thiệp chúc mừng.</p>
+                  <p>Gồm túi hoa khô thơm, thiệp và một bó hoa khô nhỏ.</p>
                   <p class="tier-fit">Hợp làm quà cưới, quà sự kiện đặt số lượng nhiều.</p>
                 </div>
               </article>
@@ -737,7 +757,7 @@
                   <p class="tier-price">Từ 300.000 đồng</p>
                 </div>
                 <div class="tier-details">
-                  <p>Gồm một hũ nến đơn mùi kèm sáp thơm, hộp có hoa khô và thiệp.</p>
+                  <p>Thêm một miếng sáp thơm trang trí cam quế, đi cùng túi hoa khô, thiệp và bó hoa.</p>
                   <p class="tier-fit">Hợp tặng nhân viên, đồng nghiệp và thầy cô.</p>
                 </div>
               </article>
@@ -748,7 +768,7 @@
                   <p class="tier-price">Từ 500.000 đồng</p>
                 </div>
                 <div class="tier-details">
-                  <p>Gồm nến phối nhiều mùi hũ 150g kèm thêm món trong hộp quà lớn.</p>
+                  <p>Gồm nến gáo dừa, tinh dầu nguyên chất, tinh dầu treo xe, thiệp và bó hoa khô.</p>
                   <p class="tier-fit">Hợp biếu đối tác và sếp dịp cuối năm.</p>
                 </div>
               </article>
@@ -759,15 +779,16 @@
             </div>
           </div>
 
-          <figure class="photo-frame photo-square">
-            <!-- ẢNH THẬT: ba hộp quà đặt cạnh nhau theo ba mức ngân sách — đặt file vào images/ba-muc-qua-tet.jpg -->
+          <figure class="photo-frame photo-strip">
+            <!-- ẢNH THẬT: ba hộp quà theo ba mức ngân sách, ghép cạnh nhau — images/ba-muc-qua-tet.jpg -->
             <img
               src="images/ba-muc-qua-tet.jpg"
-              alt="Ba mẫu hộp quà nến thơm theo ba mức ngân sách đặt cạnh nhau"
-              width="1000"
-              height="750"
+              alt="Ba hộp quà theo ba mức: túi hoa khô và thiệp, thêm sáp thơm, và bộ nến gáo dừa kèm tinh dầu"
+              width="1824"
+              height="800"
               onload="this.parentElement.classList.add('has-img')"
             >
+            <figcaption class="strip-captions"><span>Quà nhỏ</span><span>Quà tặng</span><span>Quà biếu</span></figcaption>
           </figure>
         </div>
       </div>
@@ -865,7 +886,7 @@
             <!-- ẢNH THẬT: ảnh chụp tổng hợp các hũ nến, tinh dầu, túi thơm và sáp thơm thật — đặt file vào images/bo-san-pham-nen-thom.jpg -->
             <img
               src="images/bo-san-pham-nen-thom.jpg"
-              alt="Ảnh chụp các sản phẩm nến thơm, tinh dầu, túi thơm và sáp thơm xếp trên bàn"
+              alt="Nến gáo dừa trang trí nụ hồng khô, kèm thiệp và bó hoa khô trong hộp kraft"
               width="1000"
               height="750"
               onload="this.parentElement.classList.add('has-img')"
