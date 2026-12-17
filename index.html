@@ -329,6 +329,49 @@
       }
     }
 
+    /* Công cụ tự chọn quà */
+    .builder-head { margin-bottom: 2rem; max-width: 46rem; }
+    .builder-head h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); margin-bottom: 0.75rem; }
+    .builder { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+    @media (min-width: 960px) { .builder { grid-template-columns: 1.35fr 1fr; gap: 3rem; } }
+    .b-step { border: 0; margin: 0 0 1.75rem; padding: 0; min-width: 0; }
+    .b-step legend { font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; padding: 0; }
+    .b-hint { font-size: 0.9rem; color: var(--ink); margin: 0 0 0.75rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      font: inherit; font-size: 0.95rem; color: var(--ink);
+      background: #FFFFFF; border: 1px solid #D9C5C5; border-radius: 999px;
+      padding: 0.6rem 1rem; cursor: pointer; line-height: 1.2;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .chip[draggable="true"] { cursor: grab; }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid #D9C5C5; border-radius: var(--radius); background: #FFFFFF; }
+    .stepper button { font: inherit; font-size: 1.2rem; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .stepper input { width: 5rem; height: 2.75rem; border: 0; border-inline: 1px solid #D9C5C5; text-align: center; font: inherit; font-size: 1rem; color: var(--ink); background: #FFFFFF; -moz-appearance: textfield; }
+    .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .b-date { font: inherit; font-size: 1rem; color: var(--ink); height: 2.75rem; padding: 0 0.75rem; border: 1px solid #D9C5C5; border-radius: var(--radius); background: #FFFFFF; }
+    .giftbox { background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: var(--radius); padding: 1.5rem; }
+    @media (min-width: 960px) { .giftbox { position: sticky; top: 5.5rem; } }
+    .giftbox h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 1rem; color: var(--ink); }
+    .dropzone { min-height: 9rem; border: 2px dashed #D9C5C5; border-radius: var(--radius); padding: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-content: flex-start; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .dropzone.is-over { border-color: var(--accent); background: var(--surface); }
+    .dropzone-empty { margin: auto; text-align: center; font-size: 0.9rem; color: var(--ink); max-width: 16rem; }
+    .box-item { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 6px; padding: 0.45rem 0.6rem; cursor: pointer; }
+    .box-item span[aria-hidden] { font-size: 1.05rem; line-height: 1; }
+    .box-meta { list-style: none; margin: 1rem 0 0; padding: 0; font-size: 0.92rem; }
+    .box-meta li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: var(--ink); }
+    .box-meta li b { font-weight: 600; text-align: right; }
+    .tier-guess { margin: 1.25rem 0 0; padding: 0.9rem 1rem; background: var(--surface); border-radius: var(--radius); color: var(--ink); }
+    .tier-guess strong { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+    .tier-guess small { display: block; font-size: 0.85rem; margin-top: 0.3rem; }
+    .b-actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; }
+    .b-actions .btn-primary { width: 100%; white-space: normal; text-align: center; line-height: 1.3; cursor: pointer; }
+    .b-note { font-size: 0.85rem; color: var(--ink); margin: 0.5rem 0 0; min-height: 1.2em; }
+
     /* Nhịp phân tách các phần */
     .section {
       padding-block: 3rem;
@@ -956,15 +999,97 @@
       </div>
     </section>
 
-    <!-- 5. CHỌN MÙI GIÚP KHÁCH -->
-    <section class="section section-alt" aria-labelledby="scent-heading">
-      <div class="container scent-band">
-        <div class="scent-copy">
-          <h2 id="scent-heading">Chưa biết người nhận thích mùi gì?</h2>
-          <p>Cứ nhắn bên mình. Anh chị chỉ cần cho biết người đó hay dùng nước hoa nhẹ nhàng hay đậm, thích mùi hoa, tươi mát hay gỗ ấm, bên mình chọn mùi giúp.</p>
+    <!-- 5. TỰ CHỌN QUÀ -->
+    <section class="section section-alt" id="tu-chon-qua" aria-labelledby="scent-heading">
+      <div class="container">
+        <div class="builder-head">
+          <h2 id="scent-heading">Chưa biết người nhận thích mùi gì? Tự ráp thử hộp quà</h2>
+          <p>Bấm chọn từng món để ráp hộp, trên máy tính có thể kéo món thả thẳng vào hộp. Chọn xong, anh chị gửi cấu hình qua Zalo, bên mình chọn mùi giúp và báo giá chính xác.</p>
         </div>
-        <div>
-          <a href="https://zalo.me/0988745418" class="btn-primary" target="_blank" rel="noopener noreferrer">Nhắn Zalo để được tư vấn</a>
+
+        <div class="builder">
+          <div>
+            <fieldset class="b-step">
+              <legend>1. Số phần quà cần đặt</legend>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Bớt một phần">−</button>
+                <input type="number" id="b-qty" min="1" max="5000" value="20" inputmode="numeric" aria-label="Số phần quà">
+                <button type="button" data-step="1" aria-label="Thêm một phần">+</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-step">
+              <legend>2. Món chính trong hộp</legend>
+              <p class="b-hint">Chọn một loại nến, hoặc bỏ qua nếu chỉ cần quà nhỏ.</p>
+              <div class="chips" data-group="main" data-single="true">
+                <button type="button" class="chip" draggable="true" data-id="gao-dua" aria-pressed="false">Nến gáo dừa</button>
+                <button type="button" class="chip" draggable="true" data-id="phoi-150" aria-pressed="false">Nến phối nhiều mùi hũ 150g</button>
+                <button type="button" class="chip" draggable="true" data-id="don-mui" aria-pressed="false">Nến đơn mùi hũ 100g hoặc 120g</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-step">
+              <legend>3. Món đi kèm</legend>
+              <p class="b-hint">Chọn bao nhiêu món cũng được.</p>
+              <div class="chips" data-group="extra">
+                <button type="button" class="chip" draggable="true" data-id="tinh-dau" aria-pressed="false">Tinh dầu nguyên chất 10ml</button>
+                <button type="button" class="chip" draggable="true" data-id="treo-xe" aria-pressed="false">Tinh dầu treo xe 8ml</button>
+                <button type="button" class="chip" draggable="true" data-id="sap-thom" aria-pressed="false">Sáp thơm hữu cơ</button>
+                <button type="button" class="chip" draggable="true" data-id="tui-thom" aria-pressed="false">Túi hoa khô thơm</button>
+                <button type="button" class="chip" draggable="true" data-id="bo-hoa" aria-pressed="false">Bó hoa khô nhỏ</button>
+                <button type="button" class="chip" draggable="true" data-id="thiep" aria-pressed="false">Thiệp chúc mừng</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-step">
+              <legend>4. Người nhận thích mùi gì</legend>
+              <p class="b-hint">Không chắc thì chọn "Để bên mình chọn giúp".</p>
+              <div class="chips" data-group="scent">
+                <button type="button" class="chip" data-id="hoa" aria-pressed="false">Hương hoa dịu nhẹ</button>
+                <button type="button" class="chip" data-id="tuoi-mat" aria-pressed="false">Tươi mát, thảo mộc</button>
+                <button type="button" class="chip" data-id="go-am" aria-pressed="false">Gỗ ấm, trầm</button>
+                <button type="button" class="chip" data-id="ngot" aria-pressed="false">Ngọt ngào, quyến rũ</button>
+                <button type="button" class="chip" data-id="chon-giup" aria-pressed="false">Để bên mình chọn giúp</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-step">
+              <legend>5. In tên hoặc logo</legend>
+              <div class="chips" data-group="print" data-single="true">
+                <button type="button" class="chip" data-id="khong" aria-pressed="true">Không cần in</button>
+                <button type="button" class="chip" data-id="ten" aria-pressed="false">In tên người nhận</button>
+                <button type="button" class="chip" data-id="logo" aria-pressed="false">In logo công ty</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-step">
+              <legend>6. Ngày cần nhận quà</legend>
+              <input type="date" id="b-date" class="b-date" aria-label="Ngày cần nhận quà">
+            </fieldset>
+          </div>
+
+          <aside class="giftbox" aria-labelledby="giftbox-heading">
+            <h3 id="giftbox-heading">Hộp quà của anh chị</h3>
+            <div class="dropzone" id="b-drop" aria-live="polite">
+              <p class="dropzone-empty" id="b-empty">Hộp đang trống. Bấm chọn món để thêm vào hộp.</p>
+            </div>
+            <ul class="box-meta">
+              <li>Số phần <b id="m-qty"></b></li>
+              <li>Mùi hương <b id="m-scent"></b></li>
+              <li>In ấn <b id="m-print"></b></li>
+              <li>Ngày nhận <b id="m-date"></b></li>
+            </ul>
+            <div class="tier-guess" id="b-tier" hidden>
+              <span>Hộp này thuộc mức</span>
+              <strong id="t-name"></strong>
+              <small id="t-note"></small>
+            </div>
+            <div class="b-actions">
+              <button type="button" class="btn-primary" id="b-send">Gửi cấu hình qua Zalo</button>
+              <a href="tel:0988745418" class="link-secondary" style="justify-content:center">Hoặc gọi 0988745418</a>
+            </div>
+            <p class="b-note" id="b-note" role="status"></p>
+          </aside>
         </div>
       </div>
     </section>
@@ -1054,6 +1179,153 @@
   </div>
 
   <script>
+    (function () {
+      var NAMES = {
+        'gao-dua': 'Nến gáo dừa', 'phoi-150': 'Nến phối nhiều mùi hũ 150g', 'don-mui': 'Nến đơn mùi hũ 100g hoặc 120g',
+        'tinh-dau': 'Tinh dầu nguyên chất 10ml', 'treo-xe': 'Tinh dầu treo xe 8ml', 'sap-thom': 'Sáp thơm hữu cơ',
+        'tui-thom': 'Túi hoa khô thơm', 'bo-hoa': 'Bó hoa khô nhỏ', 'thiep': 'Thiệp chúc mừng'
+      };
+      var WEIGHT = { 'gao-dua': 3.5, 'phoi-150': 3.5, 'don-mui': 2, 'tinh-dau': 1.5, 'treo-xe': 1, 'sap-thom': 1, 'tui-thom': 0.5, 'bo-hoa': 0.5, 'thiep': 0 };
+      var qty = document.getElementById('b-qty');
+      var date = document.getElementById('b-date');
+      var drop = document.getElementById('b-drop');
+      var empty = document.getElementById('b-empty');
+      var note = document.getElementById('b-note');
+      if (!qty) return;
+
+      var t = new Date(); t.setDate(t.getDate() + 3);
+      date.min = t.toISOString().slice(0, 10);
+
+      function chipsOf(group) { return Array.prototype.slice.call(document.querySelectorAll('[data-group="' + group + '"] .chip')); }
+      function picked(group) { return chipsOf(group).filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }); }
+
+      function setChip(chip, on) {
+        var group = chip.parentElement;
+        if (on && group.dataset.single) {
+          group.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        }
+        if (on && group.dataset.group === 'scent') {
+          var helper = chip.dataset.id === 'chon-giup';
+          group.querySelectorAll('.chip').forEach(function (c) {
+            if ((c.dataset.id === 'chon-giup') !== helper) c.setAttribute('aria-pressed', 'false');
+          });
+        }
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        render();
+      }
+
+      document.querySelectorAll('.builder .chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var on = chip.getAttribute('aria-pressed') !== 'true';
+          if (!on && chip.parentElement.dataset.group === 'print') return;
+          setChip(chip, on);
+        });
+        chip.addEventListener('dragstart', function (e) {
+          e.dataTransfer.setData('text/plain', chip.dataset.id);
+          e.dataTransfer.effectAllowed = 'copy';
+        });
+      });
+
+      drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+      drop.addEventListener('dragleave', function () { drop.classList.remove('is-over'); });
+      drop.addEventListener('drop', function (e) {
+        e.preventDefault(); drop.classList.remove('is-over');
+        var id = e.dataTransfer.getData('text/plain');
+        var chip = document.querySelector('.builder .chip[data-id="' + id + '"][draggable="true"]');
+        if (chip) setChip(chip, true);
+      });
+
+      document.querySelectorAll('.stepper button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = parseInt(qty.value, 10) || 1;
+          qty.value = Math.max(1, Math.min(5000, v + parseInt(b.dataset.step, 10)));
+          render();
+        });
+      });
+      qty.addEventListener('input', render);
+      date.addEventListener('change', render);
+
+      function items() { return picked('main').concat(picked('extra')).map(function (c) { return c.dataset.id; }); }
+      function scentText() {
+        var s = picked('scent').map(function (c) { return c.textContent; });
+        return s.length ? s.join(', ') : 'Chưa chọn';
+      }
+      function printText() { var p = picked('print')[0]; return p ? p.textContent : 'Không cần in'; }
+      function dateText() {
+        if (!date.value) return 'Chưa chọn';
+        var p = date.value.split('-'); return p[2] + '/' + p[1] + '/' + p[0];
+      }
+      function tier(list) {
+        if (!list.length) return null;
+        var sc = list.reduce(function (a, id) { return a + WEIGHT[id]; }, 0);
+        if (sc < 2) return ['Quà nhỏ, từ 150.000 đồng', 'Hợp quà cưới, quà sự kiện số lượng nhiều.'];
+        if (sc < 3.5) return ['Quà tặng, từ 300.000 đồng', 'Hợp tặng nhân viên, đồng nghiệp, thầy cô.'];
+        if (sc <= 5.5) return ['Quà biếu, từ 500.000 đồng', 'Hợp biếu đối tác và sếp dịp cuối năm.'];
+        return ['Quà biếu, trên 500.000 đồng', 'Hộp nhiều món, bên mình báo giá riêng theo số phần.'];
+      }
+
+      function render() {
+        var list = items();
+        drop.querySelectorAll('.box-item').forEach(function (n) { n.remove(); });
+        empty.hidden = list.length > 0;
+        list.forEach(function (id) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'box-item';
+          b.setAttribute('aria-label', 'Bỏ ' + NAMES[id] + ' khỏi hộp');
+          b.innerHTML = '<span></span><span aria-hidden="true">×</span>';
+          b.firstChild.textContent = NAMES[id];
+          b.addEventListener('click', function () {
+            var chip = document.querySelector('.builder .chip[data-id="' + id + '"]');
+            if (chip) setChip(chip, false);
+          });
+          drop.appendChild(b);
+        });
+        var n = Math.max(1, parseInt(qty.value, 10) || 1);
+        document.getElementById('m-qty').textContent = n + ' phần';
+        document.getElementById('m-scent').textContent = scentText();
+        document.getElementById('m-print').textContent = printText();
+        document.getElementById('m-date').textContent = dateText();
+        var tr = tier(list), box = document.getElementById('b-tier');
+        box.hidden = !tr;
+        if (tr) { document.getElementById('t-name').textContent = tr[0]; document.getElementById('t-note').textContent = tr[1]; }
+        note.textContent = '';
+      }
+
+      function message() {
+        var list = items();
+        var lines = ['Chào AtlanGift, mình muốn đặt quà Tết như sau:',
+          '- Số phần: ' + (Math.max(1, parseInt(qty.value, 10) || 1)),
+          '- Món trong hộp: ' + (list.length ? list.map(function (id) { return NAMES[id]; }).join(', ') : 'nhờ bên mình gợi ý'),
+          '- Mùi hương: ' + scentText(),
+          '- In ấn: ' + printText(),
+          '- Ngày cần nhận: ' + dateText()];
+        var tr = tier(list); if (tr) lines.push('- Mức dự kiến: ' + tr[0]);
+        lines.push('Nhờ bên mình tư vấn và báo giá giúp.');
+        return lines.join('\n');
+      }
+
+      function copySync(text) {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove(); return ok;
+      }
+
+      document.getElementById('b-send').addEventListener('click', function () {
+        var text = message();
+        var ok = copySync(text);
+        if (!ok && navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { ok = true; }, function () {}); ok = true; }
+        note.textContent = ok
+          ? 'Đã chép cấu hình. Trong Zalo, anh chị dán vào ô chat rồi gửi là xong.'
+          : 'Chưa chép tự động được. Anh chị chụp màn hình hộp quà này gửi qua Zalo giúp bên mình.';
+        var win = window.open('https://zalo.me/0988745418', '_blank', 'noopener');
+        if (!win) location.href = 'https://zalo.me/0988745418';
+      });
+
+      render();
+    })();
+
     document.querySelectorAll('.faq-item').forEach(function (item) {
       var indicator = item.querySelector('.faq-toggle');
       item.addEventListener('toggle', function () {
