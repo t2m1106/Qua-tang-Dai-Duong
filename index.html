@@ -287,6 +287,48 @@
       aspect-ratio: 4 / 3;
     }
 
+    /* Dải logo khách hàng */
+    .clients {
+      padding-block: 2.25rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .clients-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .client-logos {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem 1rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .client-logos img {
+      display: block;
+      height: auto;
+      max-width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .client-logos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem 2.75rem;
+        max-width: 46rem;
+        margin-inline: auto;
+      }
+    }
+
     /* Nhịp phân tách các phần */
     .section {
       padding-block: 3rem;
@@ -726,6 +768,24 @@
             onload="this.parentElement.classList.add('has-img')"
           >
         </figure>
+      </div>
+    </section>
+
+    <!-- 1B. KHÁCH HÀNG -->
+    <section class="clients" aria-labelledby="clients-heading">
+      <div class="container">
+        <h2 id="clients-heading" class="clients-title">Sản phẩm đã có mặt trong quà tặng của</h2>
+        <ul class="client-logos">
+          <li><img src="images/khach/pnj.png" alt="PNJ" width="44" height="62" loading="lazy"></li>
+          <li><img src="images/khach/doji.png" alt="DOJI" width="121" height="45" loading="lazy"></li>
+          <li><img src="images/khach/colgate.png" alt="Colgate" width="117" height="46" loading="lazy"></li>
+          <li><img src="images/khach/dat-xanh.png" alt="Đất Xanh Group" width="104" height="52" loading="lazy"></li>
+          <li><img src="images/khach/dulux.png" alt="Dulux" width="91" height="59" loading="lazy"></li>
+          <li><img src="images/khach/fpt.png" alt="FPT" width="94" height="58" loading="lazy"></li>
+          <li><img src="images/khach/carlsberg.png" alt="Carlsberg" width="121" height="45" loading="lazy"></li>
+          <li><img src="images/khach/acfc.png" alt="ACFC" width="150" height="30" loading="lazy"></li>
+          <li><img src="images/khach/van-lang.png" alt="Đại học Văn Lang" width="147" height="37" loading="lazy"></li>
+        </ul>
       </div>
     </section>
 
